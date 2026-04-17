@@ -37,8 +37,17 @@ object Dictionary {
    *   Para crear la clase correcta según el tipo se puede usar match:
    *
    */
-  def loadFromFile(filePath: String, entityType: String): List[NamedEntity] = {
-    ???
+  def loadFromFile(filePath: String, entityType: String): List[NamedEntity]  = {
+    val content = FileIO.readLines(filePath)
+    content.map { elem => matchClass(entityType, elem)}
+  }
+  def matchClass(entityType: String, name: String): NamedEntity =  entityType match {
+    case "Person"               => new Person(name)
+    case "Organization"         => new Organization(name)
+    case "University"           => new University(name)
+    case "Place"                => new Place(name)
+    case "Technology"           => new Technology(name)
+    case "ProgrammingLanguage" => new ProgrammingLanguage(name)
   }
 
   /**
@@ -50,6 +59,19 @@ object Dictionary {
    *
    */
   def loadAll(): List[NamedEntity] = {
-    ???
+    // Lista de todos los diccionarios (data)
+    val allDictionaries = 
+      List("./data/languages.txt", "./data/organizations.txt","./data/people.txt",
+      "./data/places.txt", "./data/universities.txt")
+
+    allDictionaries.flatMap { path => 
+      path match {
+        case "./data/languages.txt" => loadFromFile(path, "ProgrammingLanguage")
+        case "./data/people.txt" => loadFromFile(path, "Person")
+        case "./data/organizations.txt" => loadFromFile(path, "Organization")
+        case "./data/universities.txt" => loadFromFile(path, "University")
+        case "./data/places.txt" => loadFromFile(path, "Place")
+        }
+    }
   }
 }
