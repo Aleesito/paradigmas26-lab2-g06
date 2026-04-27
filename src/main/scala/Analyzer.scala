@@ -1,6 +1,7 @@
 // =====================================================================
 // Ejercicios 3 y 5: Detección y conteo de entidades
 // =====================================================================
+import scala.util.matching.Regex
 
 /**
  * Responsable de detectar entidades nombradas en texto libre y
@@ -34,9 +35,15 @@ object Analyzer {
    *                    Person("Martin Odersky")
    *                  )
    */
-  def detectEntities(text: String, dictionary: List[NamedEntity]): List[NamedEntity] = {
-    ???
-  }
+  def detectEntities(text: String, dictionary: List[NamedEntity]): List[NamedEntity] =
+    dictionary.filter { entity =>
+      // Filtro el diccionario conservando solo las entidades que aparecen el texto.
+      val pattern = s"(?i)\\b${entity.text}\\b".r
+      // (?i) hace que la comparación sea case insensitive
+      // \\b marca los límites de la palabra
+      // .r es el metodo usado para convertir la string en un regex
+      pattern.findFirstIn(text).isDefined
+    }
 
   /**
    * Cuenta cuántas entidades de cada tipo fueron detectadas.
@@ -59,7 +66,6 @@ object Analyzer {
    *                   "University"          -> 1
    *                 )
    */
-  def countByType(entities: List[NamedEntity]): Map[String, Int] = {
+  def countByType(entities: List[NamedEntity]): Map[String, Int] =
     ???
-  }
 }
