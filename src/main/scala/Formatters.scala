@@ -57,6 +57,14 @@ object Formatters {
    *     Organization: 2
    *     University: 2
    */
-  def formatEntityStats(counts: Map[String, Int]): String =
-    ???
+  def formatEntityStats(counts: Map[String, Int]): String = {
+    val encabezado = "=== Estadísticas de entidades ===\n"
+
+    val stats = counts.toSeq  // convertimos a secuencia de tuplas (entityType, Cantidad)
+      .sortBy {case (tipo, cant) => -cant }  // orden descendente (-cant)
+      .map {case (tipo, cant) => s"$tipo: $cant" }
+      .mkString("\n")
+    
+    encabezado + stats
+  }
 }
