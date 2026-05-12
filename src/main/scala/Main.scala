@@ -9,8 +9,7 @@ object Main {
     // Paso 1: Cargar diccionarios
     // ------------------------------------------------------------------
     // TODO (Ejercicio 2)
-    val dictionary: List[NamedEntity] = ???
-
+    val dictionary: List[NamedEntity] = Dictionary.loadAll()    
     println(s"Diccionario cargado: ${dictionary.size} entidades.\n")
 
     // ------------------------------------------------------------------
@@ -32,6 +31,13 @@ object Main {
     //   Para cada post:
     //     1. Detectar entidades
     //     2. Formatear y mostrar el resultado
+    val entities: List[NamedEntity] = allPosts.flatMap {case (_, titles) =>
+      titles.flatMap { title =>
+        val detectedEntities = Analyzer.detectEntities(title, dictionary)
+        println(Formatters.formatNERResult(title, detectedEntities))  // imprimo con formato
+        detectedEntities
+      }
+    }
 
     // ------------------------------------------------------------------
     // Paso 4: Estadísticas globales
@@ -40,6 +46,10 @@ object Main {
     //   1. Recolectar TODAS las entidades detectadas en todos los posts
     //   2. Contar por tipo
     //   3. Mostrar el resumen
+
+    // entities ya tiene todas las entidades detectadas de todos los posts
+    val statsMap : Map[String, Int] = Analyzer.countByType(entities)
+    println(Formatters.formatEntityStats(statsMap))
 
   }
 }
