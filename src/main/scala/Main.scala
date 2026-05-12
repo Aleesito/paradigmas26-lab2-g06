@@ -9,6 +9,8 @@ object Main {
     // Paso 1: Cargar diccionarios
     // ------------------------------------------------------------------
     // TODO (Ejercicio 2)
+    println("\n====== Reddit post NER Object Oriented ======\n")
+
     val dictionary: List[NamedEntity] = Dictionary.loadAll()    
     println(s"Diccionario cargado: ${dictionary.size} entidades.\n")
 
@@ -18,7 +20,7 @@ object Main {
     val subscriptions = FileIO.readSubscriptions()
 
     val allPosts: List[(String, List[String])] = subscriptions.map { url =>
-      println(s"Descargando posts de: $url")
+      println(s"| Descargando posts de: $url")
       val json   = FileIO.downloadFeed(url)
       val titles = FileIO.extractPostTitles(json)
       (url, titles)

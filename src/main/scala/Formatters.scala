@@ -31,9 +31,9 @@ object Formatters {
    *   Si no se detectaron entidades, mostrar un mensaje indicándolo.
    */
   def formatNERResult(postTitle: String, entities: List[NamedEntity]): String = {
-    val title: String = s"Post: $postTitle\n"
+    val title: String = s"\nPost: \"$postTitle\"\n"
     val body: String  = if (entities.isEmpty) {
-      "  (sin entidades detectadas)\n"
+      "  (sin entidades detectadas)"
     } else {
       val entitiesFormatted = entities.map(e => s"  ${e.describe}").mkString("\n")
       s"Entidades detectadas:\n$entitiesFormatted"
@@ -58,13 +58,13 @@ object Formatters {
    *     University: 2
    */
   def formatEntityStats(counts: Map[String, Int]): String = {
-    val encabezado = "=== Estadísticas de entidades ===\n"
+    val encabezado = "\n\n=== Estadísticas de entidades ===\n"
 
     val stats = counts.toSeq  // convertimos a secuencia de tuplas (entityType, Cantidad)
       .sortBy {case (tipo, cant) => -cant }  // orden descendente (-cant)
       .map {case (tipo, cant) => s"$tipo: $cant" }
       .mkString("\n")
     
-    encabezado + stats
+    encabezado + stats + "\n"
   }
 }
