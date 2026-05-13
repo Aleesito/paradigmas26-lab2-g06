@@ -42,7 +42,7 @@ object Analyzer {
       val escapedText = java.util.regex.Pattern.quote(entity.text)
 
       // Filtro el diccionario conservando solo las entidades que aparecen el texto.
-      val regex = s" (?i) (?<!\\w) $escapedText(?!\\w)".r
+      val regex = s"(?i)(?<!\\w)$escapedText(?!\\w)".r
 
       // (?i) hace que la comparación sea case insensitive
       // \\b marca los límites de la palabra
