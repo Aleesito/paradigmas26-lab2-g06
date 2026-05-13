@@ -35,15 +35,24 @@ object Analyzer {
    *                    Person("Martin Odersky")
    *                  )
    */
-  def detectEntities(text: String, dictionary: List[NamedEntity]): List[NamedEntity] =
+  def detectEntities (text: String, dictionary: List [NamedEntity]): List[NamedEntity] = {
+
     dictionary.filter { entity =>
+
+      val escapedText = java.util.regex.Pattern.quote(entity.text)
+
       // Filtro el diccionario conservando solo las entidades que aparecen el texto.
-      val pattern = s"(?i)\\b${entity.text}\\b".r
+      val regex = s" (?i) (?<!\\w) $escapedText(?!\\w)".r
+
       // (?i) hace que la comparación sea case insensitive
       // \\b marca los límites de la palabra
       // .r es el metodo usado para convertir la string en un regex
-      pattern.findFirstIn(text).isDefined
+      // (?<!\w) significa "que no tenga una letra/número a la izquierda"
+      // (?!\w) significa "que no tenga una letra/número a la derecha"
+
+      regex.findFirstIn(text).isDefined
     }
+  }
 
   /**
    * Cuenta cuántas entidades de cada tipo fueron detectadas.
