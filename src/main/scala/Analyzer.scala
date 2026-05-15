@@ -77,7 +77,8 @@ object Analyzer {
    */
   def countByType(entities: List[NamedEntity]): Map[String, Int] =
     entities
-      .groupBy(entidad => entidad.entityType) // agrupo por entidad
-      .view.mapValues(list => list.size)  // mapeo las lista de entidades a sus longitudes
+      .flatMap(entidades => entidades.allType)
+      .groupBy(identity)
+      .mapValues(_.size)
       .toMap
   }
