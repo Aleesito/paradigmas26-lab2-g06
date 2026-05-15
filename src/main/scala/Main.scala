@@ -51,7 +51,7 @@ object Main {
 
     // entities ya tiene todas las entidades detectadas de todos los posts
     val statsMap : Map[String, Int] = Analyzer.countByType(entities)
-    println(Formatters.formatEntityStats(statsMap))
+    println(Formatters.formatEntityStats(statsMap, entities))
 
   }
 }
