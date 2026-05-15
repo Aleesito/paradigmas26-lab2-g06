@@ -20,6 +20,7 @@ abstract class NamedEntity(val text: String) {
    * TODO (Ejercicio 1): Implementar en cada subclase concreta.
    */
   def entityType: String
+  def allType: List[String] = List[String]()
 
   /**
    * Retorna una línea de descripción de la entidad para el informe.
@@ -32,25 +33,31 @@ abstract class NamedEntity(val text: String) {
 
 class Person(text: String) extends NamedEntity(text) {
   def entityType: String = "Person"
+  override def allType: List[String] = super.allType :+ "Person"
 }
 class Organization(text: String) extends NamedEntity(text) {
   def entityType: String = "Organization"
+  override def allType: List[String] = super.allType :+ "Organization"
 }
 
 class University(text: String) extends Organization(text) {
   override def entityType: String = "University"
+  override def allType: List[String] = super.allType :+ "University"
 }
 
 class Place(text: String) extends NamedEntity(text) {
   def entityType: String = "Place"
+  override def allType: List[String] = super.allType :+ "Place"
 }
 
 class Technology(text: String) extends NamedEntity(text) {
   def entityType: String = "Technology"
+  override def allType: List[String] = super.allType :+ "Technology"
 }
 
 class ProgrammingLanguage(text: String) extends Technology(text) {
   override def entityType: String = "ProgrammingLanguage"
+  override def allType: List[String] = super.allType :+ "ProgrammingLanguage"
 }
 
 
